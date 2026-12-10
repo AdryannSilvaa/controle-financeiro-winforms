@@ -1,0 +1,23 @@
+name: ci
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Testes
+        run: dotnet test tests/Financas.Tests/Financas.Tests.csproj -c Release
+      - name: Publicar aplicativo WinForms
+        run: dotnet publish src/Financas.WinForms/Financas.WinForms.csproj -c Release -r win-x64 --self-contained false -o publicado
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ControleFinanceiro-win-x64
+          path: publicado/
