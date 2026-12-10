@@ -1,0 +1,15 @@
+# Build
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+publicado/
+
+# Visual Studio / Rider
+.vs/
+.idea/
+*.user
+*.suo
+
+# Banco local
+*.db
